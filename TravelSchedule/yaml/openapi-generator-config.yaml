@@ -1,0 +1,8 @@
+
+#  openapi-generator-config.yaml
+#  TravelSchedule
+#  Created by арина сильченко on 3.12.26.
+
+generate:
+  - types
+  - client

@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		32DB5BFA30C08CFC00BCBE99 /* OpenAPIRuntime in Frameworks */ = {isa = PBXBuildFile; productRef = 32DB5BF930C08CFC00BCBE99 /* OpenAPIRuntime */; };
+		32DB5BFD30C08DD700BCBE99 /* OpenAPIURLSession in Frameworks */ = {isa = PBXBuildFile; productRef = 32DB5BFC30C08DD700BCBE99 /* OpenAPIURLSession */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		32DB5BDF30B7138A00BCBE99 /* TravelSchedule.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TravelSchedule.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +28,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				32DB5BFD30C08DD700BCBE99 /* OpenAPIURLSession in Frameworks */,
+				32DB5BFA30C08CFC00BCBE99 /* OpenAPIRuntime in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -59,12 +66,15 @@
 			buildRules = (
 			);
 			dependencies = (
+				32DB5C0130C08E7100BCBE99 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				32DB5BE130B7138A00BCBE99 /* TravelSchedule */,
 			);
 			name = TravelSchedule;
 			packageProductDependencies = (
+				32DB5BF930C08CFC00BCBE99 /* OpenAPIRuntime */,
+				32DB5BFC30C08DD700BCBE99 /* OpenAPIURLSession */,
 			);
 			productName = TravelSchedule;
 			productReference = 32DB5BDF30B7138A00BCBE99 /* TravelSchedule.app */;
@@ -94,6 +104,11 @@
 			);
 			mainGroup = 32DB5BD630B7138A00BCBE99;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				32DB5BF730C08C1500BCBE99 /* XCRemoteSwiftPackageReference "swift-openapi-generator" */,
+				32DB5BF830C08CFC00BCBE99 /* XCRemoteSwiftPackageReference "swift-openapi-runtime" */,
+				32DB5BFB30C08DD700BCBE99 /* XCRemoteSwiftPackageReference "swift-openapi-urlsession" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 32DB5BE030B7138A00BCBE99 /* Products */;
 			projectDirPath = "";
@@ -123,6 +138,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		32DB5C0130C08E7100BCBE99 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 32DB5C0030C08E7100BCBE99 /* OpenAPIGenerator */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		32DB5BE830B7138C00BCBE99 /* Debug */ = {
@@ -342,6 +364,51 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		32DB5BF730C08C1500BCBE99 /* XCRemoteSwiftPackageReference "swift-openapi-generator" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-openapi-generator";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.14.4;
+			};
+		};
+		32DB5BF830C08CFC00BCBE99 /* XCRemoteSwiftPackageReference "swift-openapi-runtime" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-openapi-runtime/";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.13.4;
+			};
+		};
+		32DB5BFB30C08DD700BCBE99 /* XCRemoteSwiftPackageReference "swift-openapi-urlsession" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-openapi-urlsession";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.4.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		32DB5BF930C08CFC00BCBE99 /* OpenAPIRuntime */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 32DB5BF830C08CFC00BCBE99 /* XCRemoteSwiftPackageReference "swift-openapi-runtime" */;
+			productName = OpenAPIRuntime;
+		};
+		32DB5BFC30C08DD700BCBE99 /* OpenAPIURLSession */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 32DB5BFB30C08DD700BCBE99 /* XCRemoteSwiftPackageReference "swift-openapi-urlsession" */;
+			productName = OpenAPIURLSession;
+		};
+		32DB5C0030C08E7100BCBE99 /* OpenAPIGenerator */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 32DB5BF730C08C1500BCBE99 /* XCRemoteSwiftPackageReference "swift-openapi-generator" */;
+			productName = "plugin:OpenAPIGenerator";
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 32DB5BD730B7138A00BCBE99 /* Project object */;
 }
