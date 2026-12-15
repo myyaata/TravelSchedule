@@ -76,7 +76,15 @@ struct MainView: View {
         .padding(.top, 20)
         .fullScreenCover(item: $editing) { direction in
             NavigationStack {
-                CityPickerView()
+                CityPickerView { value in
+                    editing = nil
+                    switch direction {
+                    case .from:
+                        from = value
+                    case .to:
+                        to = value
+                    }
+                }
             }
         }
     }

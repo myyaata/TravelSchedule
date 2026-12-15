@@ -12,6 +12,8 @@ struct CityPickerView: View {
     
     @State private var query = ""
     
+    let onSelect: (String) -> Void
+    
     @Environment(\.dismiss) private var dismiss
     
     private var filteredCities: [String] {
@@ -32,9 +34,9 @@ struct CityPickerView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 List(filteredCities, id: \.self) { city in
-                    Button {
-                        dismiss()
-                    } label: {
+                    ZStack {
+                        NavigationLink(value: city) { EmptyView() }
+                            .opacity(0)
                         HStack {
                             Text(city)
                                 .foregroundStyle(.ypBlack)
@@ -68,11 +70,14 @@ struct CityPickerView: View {
                 }
             }
         }
+        .navigationDestination(for: String.self) { city in
+            StationPickerView(city: city, onSelect: onSelect)
+        }
     }
 }
 
 #Preview {
     NavigationStack{
-        CityPickerView()
+        CityPickerView(onSelect: { print($0) })
     }
 }
