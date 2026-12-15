@@ -16,9 +16,11 @@ struct ContentView: View {
     }
     var body: some View {
         TabView(selection: $selectedTab) {
-            MainView()
-                .tabItem { Image(.tabSchedule) }
-                .tag(AppTab.schedule)
+            NavigationStack {
+                MainView()
+            }
+            .tabItem { Image(.tabSchedule) }
+            .tag(AppTab.schedule)
             SettingsView()
                 .tabItem { Image(systemName: "gearshape.fill") }
                 .tag(AppTab.settings)

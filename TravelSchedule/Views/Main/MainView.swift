@@ -61,8 +61,9 @@ struct MainView: View {
             .background(.ypBlue)
             .clipShape(RoundedRectangle(cornerRadius: 20))
             .padding(.horizontal, 16)
-            if from != nil && to != nil {
-                Button {
+            if let from, let to {
+                NavigationLink {
+                    CarriersView(from: from, to: to)
                 } label: {
                     Text("Найти")
                         .font(.system(size: 17, weight: .bold))
