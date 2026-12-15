@@ -1,0 +1,72 @@
+//
+//  MainView.swift
+//  TravelSchedule
+//
+//  Created by арина сильченко on 14.12.26.
+//
+
+import SwiftUI
+
+struct MainView: View {
+    @State private var from: String? = nil
+    @State private var to: String? = nil
+    var body: some View {
+        VStack(spacing: 16) {
+            HStack(spacing: 16) {
+                VStack(spacing: 0) {
+                    Button {
+                    } label: {
+                        Text(from ?? "Откуда")
+                            .foregroundStyle(from == nil ? .ypGray : .ypBlackUniversal)
+                            .lineLimit(1)
+                            .padding(.horizontal, 16)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .frame(height: 48)
+                            .contentShape(Rectangle())
+                    }
+                    Button {
+                    } label: {
+                        Text(to ?? "Куда")
+                            .foregroundStyle(to == nil ? .ypGray : .ypBlackUniversal)
+                            .lineLimit(1)
+                            .padding(.horizontal, 16)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .frame(height: 48)
+                            .contentShape(Rectangle())
+                    }
+                }
+                .background(.ypWhiteUniversal)
+                .clipShape(RoundedRectangle(cornerRadius: 20))
+                Button {
+                    swap(&from, &to)
+                } label: {
+                    Image(systemName: "arrow.2.squarepath")
+                        .foregroundStyle(.ypBlue)
+                        .frame(width: 36, height: 36)
+                        .background(.ypWhiteUniversal)
+                        .clipShape(Circle())
+                }
+            }
+            .padding(16)
+            .background(.ypBlue)
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .padding(.horizontal, 16)
+            if from != nil && to != nil {
+                Button {
+                } label: {
+                    Text("Найти")
+                        .font(.system(size: 17, weight: .bold))
+                        .foregroundStyle(.ypWhiteUniversal)
+                        .frame(width: 150, height: 60)
+                        .background(.ypBlue)
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                }}
+            Spacer()
+        }
+        .padding(.top, 20)
+    }
+}
+
+#Preview {
+    MainView()
+}

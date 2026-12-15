@@ -7,18 +7,23 @@
 
 import SwiftUI
 
+enum AppTab { case schedule, settings }
+
 struct ContentView: View {
+    @State private var selectedTab: AppTab = .schedule
+    init() {
+        UITabBar.appearance().unselectedItemTintColor = UIColor(resource: .ypGray)
+    }
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView(selection: $selectedTab) {
+            MainView()
+                .tabItem { Image(.tabSchedule) }
+                .tag(AppTab.schedule)
+            SettingsView()
+                .tabItem { Image(systemName: "gearshape.fill") }
+                .tag(AppTab.settings)
         }
-        .padding()
-        .onAppear {
-            testAllServices()
-        }
+        .tint(.ypBlack)
     }
 }
 
