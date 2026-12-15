@@ -7,14 +7,23 @@
 
 import SwiftUI
 
+enum Direction: Identifiable {
+    case from, to
+    var id: Self { self }
+}
+
 struct MainView: View {
     @State private var from: String? = nil
     @State private var to: String? = nil
+    
+    @State private var editing: Direction? = nil
+    
     var body: some View {
         VStack(spacing: 16) {
             HStack(spacing: 16) {
                 VStack(spacing: 0) {
                     Button {
+                        editing = .from
                     } label: {
                         Text(from ?? "Откуда")
                             .foregroundStyle(from == nil ? .ypGray : .ypBlackUniversal)
@@ -25,6 +34,7 @@ struct MainView: View {
                             .contentShape(Rectangle())
                     }
                     Button {
+                        editing = .to
                     } label: {
                         Text(to ?? "Куда")
                             .foregroundStyle(to == nil ? .ypGray : .ypBlackUniversal)
@@ -64,6 +74,11 @@ struct MainView: View {
             Spacer()
         }
         .padding(.top, 20)
+        .fullScreenCover(item: $editing) { direction in
+            NavigationStack {
+                CityPickerView()
+            }
+        }
     }
 }
 
