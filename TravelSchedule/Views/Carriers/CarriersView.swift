@@ -12,6 +12,8 @@ struct CarriersView: View {
     let to: String
     @Environment(\.dismiss) private var dismiss
     
+    @State private var filters = Filters()
+    
     private let trips: [Trip] = [
         Trip(carrierName: "РЖД", logo: "LogoRZD", date: "14 января",
              departure: "22:30", arrival: "08:15", duration: "20 часов",
@@ -49,23 +51,33 @@ struct CarriersView: View {
                     }
                 }
                 .scrollIndicators(.hidden)
-                }
+            }
         }
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.ypWhite)
         .safeAreaInset(edge: .bottom) {
-            Button {  } label: {
-                Text("Уточнить время")
-                    .font(.system(size: 17, weight: .bold))
-                    .foregroundStyle(.ypWhiteUniversal)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 60)
-                    .background(.ypBlue)
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 24)
+            NavigationLink
+            {
+                FiltersView(filters: $filters)
+            } label: {
+                HStack(spacing: 4) {
+                    Text("Уточнить время")
+                        .font(.system(size: 17, weight: .bold))
+                        .foregroundStyle(.ypWhiteUniversal)
+                    if filters.isActive {
+                        Circle()
+                            .fill(.ypRed)
+                            .frame(width: 8, height: 8)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .frame(height: 60)
+                .background(.ypBlue)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
             }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 24)
         }
         .navigationBarBackButtonHidden(true)
         .toolbar {
