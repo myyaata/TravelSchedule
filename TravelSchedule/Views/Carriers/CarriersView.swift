@@ -46,7 +46,12 @@ struct CarriersView: View {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 8) {
                         ForEach(trips) { trip in
-                            TripCardView(trip: trip)
+                            NavigationLink {
+                                CarrierInfoView()
+                            } label: {
+                                TripCardView(trip: trip)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                 }

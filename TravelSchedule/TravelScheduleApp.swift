@@ -9,9 +9,19 @@ import SwiftUI
 
 @main
 struct TravelScheduleApp: App {
+    @State private var isSplashShown = true
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if isSplashShown {
+                SplashView()
+                    .task {
+                        try? await Task.sleep(for: .seconds(2))
+                        isSplashShown = false
+                    }
+            } else {
+                ContentView()
+            }
         }
     }
 }
