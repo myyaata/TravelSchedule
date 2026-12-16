@@ -12,12 +12,44 @@ struct CarriersView: View {
     let to: String
     @Environment(\.dismiss) private var dismiss
     
+    private let trips: [Trip] = [
+        Trip(carrierName: "РЖД", logo: "LogoRZD", date: "14 января",
+             departure: "22:30", arrival: "08:15", duration: "20 часов",
+             transfer: "С пересадкой в Костроме"),
+        Trip(carrierName: "ФГК", logo: "LogoFGK", date: "15 января",
+             departure: "01:15", arrival: "09:00", duration: "9 часов",
+             transfer: nil),
+        Trip(carrierName: "Урал логистика", logo: "LogoUral", date: "16 января",
+             departure: "12:30", arrival: "21:00", duration: "9 часов",
+             transfer: nil),
+        Trip(carrierName: "РЖД", logo: "LogoRZD", date: "17 января",
+             departure: "22:30", arrival: "08:15", duration: "20 часов",
+             transfer: "С пересадкой в Костроме"),
+        Trip(carrierName: "РЖД", logo: "LogoRZD", date: "17 января",
+             departure: "22:30", arrival: "08:15", duration: "20 часов",
+             transfer: "С пересадкой в Костроме")
+    ]
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("\(from) → \(to)")
                 .foregroundStyle(.ypBlack)
                 .font(.system(size: 24, weight: .bold))
-            Spacer()
+            if trips.isEmpty {
+                Text("Вариантов нет")
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundStyle(.ypBlack)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 8) {
+                        ForEach(trips) { trip in
+                            TripCardView(trip: trip)
+                        }
+                    }
+                }
+                .scrollIndicators(.hidden)
+                }
         }
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity, alignment: .leading)
