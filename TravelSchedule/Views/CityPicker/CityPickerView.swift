@@ -11,7 +11,8 @@ struct CityPickerView: View {
     private let cities: [String] = ["Москва", "Санкт Петербург", "Сочи", "Горный воздух", "Краснодар", "Казань", "Омск"]
     
     @State private var query = ""
-    
+    @State private var error: AppError? = nil
+
     let onSelect: (String) -> Void
     
     @Environment(\.dismiss) private var dismiss
@@ -73,6 +74,7 @@ struct CityPickerView: View {
         .navigationDestination(for: String.self) { city in
             StationPickerView(city: city, onSelect: onSelect)
         }
+        .errorOverlay(error)
     }
 }
 

@@ -11,7 +11,7 @@ struct CarriersView: View {
     let from: String
     let to: String
     @Environment(\.dismiss) private var dismiss
-    
+    @State private var error: AppError? = nil
     @State private var filters = Filters()
     
     private let trips: [Trip] = [
@@ -91,6 +91,7 @@ struct CarriersView: View {
             }
         }
         .toolbar(.hidden, for: .tabBar)
+        .errorOverlay(error)
     }
 }
 

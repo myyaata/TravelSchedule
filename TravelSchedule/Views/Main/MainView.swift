@@ -15,8 +15,8 @@ enum Direction: Identifiable {
 struct MainView: View {
     @State private var from: String? = nil
     @State private var to: String? = nil
-    
     @State private var editing: Direction? = nil
+    @State private var error: AppError? = nil
     
     var body: some View {
         VStack(spacing: 16) {
@@ -75,6 +75,7 @@ struct MainView: View {
             Spacer()
         }
         .padding(.top, 20)
+        .background(.ypWhite)
         .fullScreenCover(item: $editing) { direction in
             NavigationStack {
                 CityPickerView { value in
@@ -88,6 +89,7 @@ struct MainView: View {
                 }
             }
         }
+        .errorOverlay(error)
     }
 }
 

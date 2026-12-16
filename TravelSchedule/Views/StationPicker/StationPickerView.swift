@@ -14,6 +14,7 @@ struct StationPickerView: View {
     let onSelect: (String) -> Void
     
     @State private var query = ""
+    @State private var error: AppError? = nil
     
     @Environment(\.dismiss) private var dismiss
     
@@ -72,6 +73,7 @@ struct StationPickerView: View {
                 }
             }
         }
+        .errorOverlay(error)
     }
 }
 
