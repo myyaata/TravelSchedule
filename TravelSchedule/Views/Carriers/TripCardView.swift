@@ -57,5 +57,5 @@ struct TripCardView: View {
     TripCardView(trip: Trip(carrier: .rzd, date: "14 января",
                             departure: "22:30", arrival: "08:15",
                             duration: "20 часов", transfer: "С пересадкой в Костроме"))
-        .padding()
+    .padding()
 }

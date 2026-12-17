@@ -6,12 +6,18 @@
 //
 
 import SwiftUI
+internal import Combine
 
 struct StoriesView: View {
     @Binding var stories: [Story]
+    
     @State private var currentIndex: Int
+    
     @Environment(\.dismiss) private var dismiss
-
+    
+    @State private var progress: CGFloat = 0
+    @State private var timer = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
+    
     init(stories: Binding<[Story]>, startIndex: Int) {
         _stories = stories
         _currentIndex = State(initialValue: startIndex)
@@ -30,12 +36,23 @@ struct StoriesView: View {
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
 
+            StoriesProgressBar(count: stories.count, currentIndex: currentIndex, progress: progress)
+                .padding(.top, 28)
+                .padding(.horizontal, 12)
+            
             closeButton
                 .padding(.top, 50)
                 .padding(.trailing, 12)
         }
         .onChange(of: currentIndex, initial: true) { _, index in
             stories[index].isViewed = true
+            progress = 0
+        }
+        .onReceive(timer) { _ in
+            guard progress < 1 else { return }
+            //тикает 20 раз в секунду. История идёт 5 секунд, значит за тик добавляем 0.05 / 5, то есть 1%.
+            progress += 0.05 / 5
+            if progress >= 1 { showNext() }
         }
     }
 
