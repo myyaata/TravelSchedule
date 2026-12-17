@@ -17,7 +17,7 @@ struct SettingsView: View {
                 .frame(height: 60)
             
             NavigationLink {
-                //                UserAgreementView()
+                UserAgreementView()
             } label: {
                 HStack {
                     Text("Пользовательское соглашение")

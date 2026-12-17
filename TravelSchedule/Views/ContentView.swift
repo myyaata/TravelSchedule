@@ -21,9 +21,11 @@ struct ContentView: View {
             }
             .tabItem { Image(.tabSchedule) }
             .tag(AppTab.schedule)
-            SettingsView()
-                .tabItem { Image(systemName: "gearshape.fill") }
-                .tag(AppTab.settings)
+            NavigationStack {
+                SettingsView()
+            }
+            .tabItem { Image(systemName: "gearshape.fill") }
+            .tag(AppTab.settings)
         }
         .tint(.ypBlack)
     }
