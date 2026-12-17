@@ -18,10 +18,11 @@ struct MainView: View {
     @State private var editing: Direction? = nil
     @State private var error: AppError? = nil
     @State private var stories = Story.mock
+    @State private var selectedStory: Story? = nil
     var body: some View {
         VStack(spacing: 16) {
             StoriesRowView(stories: stories) { story in
-                print("Открыть историю", story.id)
+                selectedStory = story
             }
             .padding(.bottom, 28)
             HStack(spacing: 16) {
@@ -92,6 +93,12 @@ struct MainView: View {
                     }
                 }
             }
+        }
+        .fullScreenCover(item: $selectedStory) { story in
+            StoriesView(
+                stories: $stories,
+                startIndex: stories.firstIndex { $0.id == story.id } ?? 0
+            )
         }
         .errorOverlay(error)
     }
