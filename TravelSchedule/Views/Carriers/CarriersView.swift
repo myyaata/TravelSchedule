@@ -15,19 +15,19 @@ struct CarriersView: View {
     @State private var filters = Filters()
     
     private let trips: [Trip] = [
-        Trip(carrierName: "РЖД", logo: "LogoRZD", date: "14 января",
+        Trip(carrier: .rzd, date: "14 января",
              departure: "22:30", arrival: "08:15", duration: "20 часов",
              transfer: "С пересадкой в Костроме"),
-        Trip(carrierName: "ФГК", logo: "LogoFGK", date: "15 января",
+        Trip(carrier: .fgk, date: "15 января",
              departure: "01:15", arrival: "09:00", duration: "9 часов",
              transfer: nil),
-        Trip(carrierName: "Урал логистика", logo: "LogoUral", date: "16 января",
+        Trip(carrier: .ural, date: "16 января",
              departure: "12:30", arrival: "21:00", duration: "9 часов",
              transfer: nil),
-        Trip(carrierName: "РЖД", logo: "LogoRZD", date: "17 января",
+        Trip(carrier: .rzd, date: "17 января",
              departure: "22:30", arrival: "08:15", duration: "20 часов",
              transfer: "С пересадкой в Костроме"),
-        Trip(carrierName: "РЖД", logo: "LogoRZD", date: "17 января",
+        Trip(carrier: .rzd, date: "17 января",
              departure: "22:30", arrival: "08:15", duration: "20 часов",
              transfer: "С пересадкой в Костроме")
     ]
@@ -47,7 +47,7 @@ struct CarriersView: View {
                     LazyVStack(alignment: .leading, spacing: 8) {
                         ForEach(trips) { trip in
                             NavigationLink {
-                                CarrierInfoView()
+                                CarrierInfoView(carrier: trip.carrier)
                             } label: {
                                 TripCardView(trip: trip)
                             }

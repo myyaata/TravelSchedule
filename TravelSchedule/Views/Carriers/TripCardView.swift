@@ -12,13 +12,13 @@ struct TripCardView: View {
     var body: some View {
         VStack {
             HStack(alignment: .top) {
-                Image(trip.logo)
+                Image(trip.carrier.logo)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 38, height: 38)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                 VStack(alignment: .leading) {
-                    Text(trip.carrierName)
+                    Text(trip.carrier.name)
                         .foregroundStyle(.ypBlackUniversal)
                         .font(.system(size: 17))
                     if let transfer = trip.transfer {
@@ -54,8 +54,8 @@ struct TripCardView: View {
 }
 
 #Preview {
-    TripCardView(trip: Trip(carrierName: "РЖД", logo: "LogoRZD", date: "14 января",
+    TripCardView(trip: Trip(carrier: .rzd, date: "14 января",
                             departure: "22:30", arrival: "08:15",
                             duration: "20 часов", transfer: "С пересадкой в Костроме"))
-        .padding()
+    .padding()
 }
