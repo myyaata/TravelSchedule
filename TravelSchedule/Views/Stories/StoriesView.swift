@@ -50,7 +50,7 @@ struct StoriesView: View {
         }
         .onReceive(timer) { _ in
             guard progress < 1 else { return }
-            //тикает 20 раз в секунду. История идёт 5 секунд, значит за тик добавляем 0.05 / 5, то есть 1%.
+            //5 секунд на историю
             progress += 0.05 / 5
             if progress >= 1 { showNext() }
         }
