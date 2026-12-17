@@ -17,9 +17,13 @@ struct MainView: View {
     @State private var to: String? = nil
     @State private var editing: Direction? = nil
     @State private var error: AppError? = nil
-    
+    @State private var stories = Story.mock
     var body: some View {
         VStack(spacing: 16) {
+            StoriesRowView(stories: stories) { story in
+                print("Открыть историю", story.id)
+            }
+            .padding(.bottom, 28)
             HStack(spacing: 16) {
                 VStack(spacing: 0) {
                     Button {
@@ -74,7 +78,7 @@ struct MainView: View {
                 }}
             Spacer()
         }
-        .padding(.top, 20)
+        .padding(.top, 24)
         .background(.ypWhite)
         .fullScreenCover(item: $editing) { direction in
             NavigationStack {
