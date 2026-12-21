@@ -5,7 +5,7 @@
 //  Created by арина сильченко on 16.12.26.
 //
 
-enum TimeSlot: CaseIterable {
+enum TimeSlot: CaseIterable, Sendable {
     case morning, day, evening, night
 
     var title: String {
@@ -18,7 +18,7 @@ enum TimeSlot: CaseIterable {
     }
 }
 
-struct Filters {
+struct Filters: Sendable {
     var timeSlots: Set<TimeSlot> = []
     var showTransfers: Bool? = nil
     var isActive: Bool {

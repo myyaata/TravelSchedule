@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Trip: Identifiable {
+struct Trip: Identifiable, Sendable {
     let id = UUID()
     let carrier: Carrier
     let date: String

@@ -5,7 +5,7 @@
 //  Created by арина сильченко on 17.12.26.
 //
 
-struct Carrier {
+struct Carrier: Sendable {
     let name: String
     let fullName: String
     let logo: String
