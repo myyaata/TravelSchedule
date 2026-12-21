@@ -10,18 +10,22 @@ import SwiftUI
 @main
 struct TravelScheduleApp: App {
     @State private var isSplashShown = true
-    
+    @AppStorage("isDarkTheme") private var isDarkTheme = false
+
     var body: some Scene {
         WindowGroup {
-            if isSplashShown {
-                SplashView()
-                    .task {
-                        try? await Task.sleep(for: .seconds(2))
-                        isSplashShown = false
-                    }
-            } else {
-                ContentView()
+            Group {
+                if isSplashShown {
+                    SplashView()
+                        .task {
+                            try? await Task.sleep(for: .seconds(2))
+                            isSplashShown = false
+                        }
+                } else {
+                    ContentView()
+                }
             }
+            .preferredColorScheme(isDarkTheme ? .dark : .light)
         }
     }
 }

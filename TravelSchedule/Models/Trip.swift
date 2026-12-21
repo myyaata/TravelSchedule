@@ -9,8 +9,7 @@ import Foundation
 
 struct Trip: Identifiable {
     let id = UUID()
-    let carrierName: String
-    let logo: String
+    let carrier: Carrier
     let date: String
     let departure: String
     let arrival: String
