@@ -25,3 +25,24 @@ struct Filters: Sendable {
         !timeSlots.isEmpty || showTransfers != nil
     }
 }
+
+extension TimeSlot {
+    func contains(hour: Int) -> Bool {
+        switch self {
+        case .morning: (6..<12).contains(hour)
+        case .day:     (12..<18).contains(hour)
+        case .evening: (18..<24).contains(hour)
+        case .night:   (0..<6).contains(hour)
+        }
+    }
+}
+
+extension Filters {
+    /// Подходит ли рейс под выбранные фильтры
+    func matches(_ trip: Trip) -> Bool {
+        let timeMatches = timeSlots.isEmpty
+            || timeSlots.contains { $0.contains(hour: trip.departureHour) }
+        let transferMatches = showTransfers != false || !trip.hasTransfers
+        return timeMatches && transferMatches
+    }
+}

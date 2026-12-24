@@ -8,36 +8,22 @@
 import SwiftUI
 
 struct CarriersView: View {
-    let from: RoutePoint
-    let to: RoutePoint
+    @StateObject private var viewModel: CarriersViewModel
     @Environment(\.dismiss) private var dismiss
-    @State private var error: AppError? = nil
-    @State private var filters = Filters()
-    
-    private let trips: [Trip] = [
-        Trip(carrier: .rzd, date: "14 января",
-             departure: "22:30", arrival: "08:15", duration: "20 часов",
-             transfer: "С пересадкой в Костроме"),
-        Trip(carrier: .fgk, date: "15 января",
-             departure: "01:15", arrival: "09:00", duration: "9 часов",
-             transfer: nil),
-        Trip(carrier: .ural, date: "16 января",
-             departure: "12:30", arrival: "21:00", duration: "9 часов",
-             transfer: nil),
-        Trip(carrier: .rzd, date: "17 января",
-             departure: "22:30", arrival: "08:15", duration: "20 часов",
-             transfer: "С пересадкой в Костроме"),
-        Trip(carrier: .rzd, date: "17 января",
-             departure: "22:30", arrival: "08:15", duration: "20 часов",
-             transfer: "С пересадкой в Костроме")
-    ]
-    
+
+    init(from: RoutePoint, to: RoutePoint) {
+        _viewModel = StateObject(wrappedValue: CarriersViewModel(from: from, to: to))
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("\(from.title) → \(to.title)")
+            Text(viewModel.title)
                 .foregroundStyle(.ypBlack)
                 .font(.system(size: 24, weight: .bold))
-            if trips.isEmpty {
+            if !viewModel.hasLoaded && viewModel.error == nil {
+                ProgressView()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if viewModel.filteredTrips.isEmpty {
                 Text("Вариантов нет")
                     .font(.system(size: 24, weight: .bold))
                     .foregroundStyle(.ypBlack)
@@ -45,7 +31,7 @@ struct CarriersView: View {
             } else {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 8) {
-                        ForEach(trips) { trip in
+                        ForEach(viewModel.filteredTrips) { trip in
                             NavigationLink {
                                 CarrierInfoView(carrier: trip.carrier)
                             } label: {
@@ -64,13 +50,13 @@ struct CarriersView: View {
         .safeAreaInset(edge: .bottom) {
             NavigationLink
             {
-                FiltersView(filters: $filters)
+                FiltersView(filters: $viewModel.filters)
             } label: {
                 HStack(spacing: 4) {
                     Text("Уточнить время")
                         .font(.system(size: 17, weight: .bold))
                         .foregroundStyle(.ypWhiteUniversal)
-                    if filters.isActive {
+                    if viewModel.filters.isActive {
                         Circle()
                             .fill(.ypRed)
                             .frame(width: 8, height: 8)
@@ -96,7 +82,8 @@ struct CarriersView: View {
             }
         }
         .toolbar(.hidden, for: .tabBar)
-        .errorOverlay(error)
+        .task { await viewModel.load() }
+        .errorOverlay(viewModel.error)
     }
 }
 
