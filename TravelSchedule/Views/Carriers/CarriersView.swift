@@ -8,8 +8,8 @@
 import SwiftUI
 
 struct CarriersView: View {
-    let from: String
-    let to: String
+    let from: RoutePoint
+    let to: RoutePoint
     @Environment(\.dismiss) private var dismiss
     @State private var error: AppError? = nil
     @State private var filters = Filters()
@@ -34,7 +34,7 @@ struct CarriersView: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("\(from) → \(to)")
+            Text("\(from.title) → \(to.title)")
                 .foregroundStyle(.ypBlack)
                 .font(.system(size: 24, weight: .bold))
             if trips.isEmpty {
@@ -102,7 +102,6 @@ struct CarriersView: View {
 
 #Preview {
     NavigationStack {
-        CarriersView(from: "Москва (Ярославский вокзал)",
-                     to: "Санкт Петербург (Балтийский вокзал)")
+        CarriersView(from: .previewFrom, to: .previewTo)
     }
 }

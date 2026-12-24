@@ -8,39 +8,30 @@
 import SwiftUI
 
 struct StationPickerView: View {
-    private let stations: [String] = ["Киевский вокзал", "Курский вокзал", "Ярославский вокзал", "Белорусский вокзал", "Савеловский вокзал", "Ленинградский вокзал"]
-    
-    let city: String
-    let onSelect: (String) -> Void
-    
-    @State private var query = ""
-    @State private var error: AppError? = nil
-    
+    let onSelect: (RoutePoint) -> Void
+
+    @StateObject private var viewModel: StationPickerViewModel
     @Environment(\.dismiss) private var dismiss
-    
-    private var filteredStations: [String] {
-        if query.isEmpty {
-            return stations
-        }
-        return stations.filter {
-            $0.localizedCaseInsensitiveContains(query)
-        }
+
+    init(city: City, onSelect: @escaping (RoutePoint) -> Void) {
+        self.onSelect = onSelect
+        _viewModel = StateObject(wrappedValue: StationPickerViewModel(city: city))
     }
-    
+
     var body: some View {
         Group {
-            if filteredStations.isEmpty {
+            if viewModel.filteredStations.isEmpty {
                 Text("Станция не найдена")
                     .font(.system(size: 24, weight: .bold))
                     .foregroundStyle(.ypBlack)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                List(filteredStations, id: \.self) { station in
+                List(viewModel.filteredStations) { station in
                     Button {
-                        onSelect("\(city) (\(station))")
+                        onSelect(viewModel.routePoint(for: station))
                     } label: {
                         HStack {
-                            Text(station)
+                            Text(station.title)
                                 .foregroundStyle(.ypBlack)
                             Spacer()
                             Image(systemName: "chevron.right")
@@ -59,7 +50,7 @@ struct StationPickerView: View {
         .background(.ypWhite)
         .navigationTitle("Выбор станции")
         .navigationBarTitleDisplayMode(.inline)
-        .searchable(text: $query,
+        .searchable(text: $viewModel.query,
                     placement: .navigationBarDrawer(displayMode: .always),
                     prompt: "Введите запрос")
         .navigationBarBackButtonHidden(true)
@@ -73,12 +64,11 @@ struct StationPickerView: View {
                 }
             }
         }
-        .errorOverlay(error)
     }
 }
 
 #Preview {
     NavigationStack {
-        StationPickerView(city: "Москва", onSelect: { print($0) })
+        StationPickerView(city: .preview, onSelect: { print($0.title) })
     }
 }

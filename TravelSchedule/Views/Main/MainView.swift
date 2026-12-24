@@ -13,15 +13,13 @@ enum Direction: Identifiable {
 }
 
 struct MainView: View {
-    @State private var from: String? = nil
-    @State private var to: String? = nil
+    @StateObject private var viewModel = MainViewModel()
     @State private var editing: Direction? = nil
-    @State private var error: AppError? = nil
-    @State private var stories = Story.mock
     @State private var selectedStory: Story? = nil
+
     var body: some View {
         VStack(spacing: 16) {
-            StoriesRowView(stories: stories) { story in
+            StoriesRowView(stories: viewModel.stories) { story in
                 selectedStory = story
             }
             .padding(.bottom, 28)
@@ -30,8 +28,8 @@ struct MainView: View {
                     Button {
                         editing = .from
                     } label: {
-                        Text(from ?? "Откуда")
-                            .foregroundStyle(from == nil ? .ypGray : .ypBlackUniversal)
+                        Text(viewModel.from?.title ?? "Откуда")
+                            .foregroundStyle(viewModel.from == nil ? .ypGray : .ypBlackUniversal)
                             .lineLimit(1)
                             .padding(.horizontal, 16)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -41,8 +39,8 @@ struct MainView: View {
                     Button {
                         editing = .to
                     } label: {
-                        Text(to ?? "Куда")
-                            .foregroundStyle(to == nil ? .ypGray : .ypBlackUniversal)
+                        Text(viewModel.to?.title ?? "Куда")
+                            .foregroundStyle(viewModel.to == nil ? .ypGray : .ypBlackUniversal)
                             .lineLimit(1)
                             .padding(.horizontal, 16)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -53,7 +51,7 @@ struct MainView: View {
                 .background(.ypWhiteUniversal)
                 .clipShape(RoundedRectangle(cornerRadius: 20))
                 Button {
-                    swap(&from, &to)
+                    viewModel.swapDirections()
                 } label: {
                     Image(systemName: "arrow.2.squarepath")
                         .foregroundStyle(.ypBlue)
@@ -66,7 +64,7 @@ struct MainView: View {
             .background(.ypBlue)
             .clipShape(RoundedRectangle(cornerRadius: 20))
             .padding(.horizontal, 16)
-            if let from, let to {
+            if let from = viewModel.from, let to = viewModel.to {
                 NavigationLink {
                     CarriersView(from: from, to: to)
                 } label: {
@@ -83,24 +81,19 @@ struct MainView: View {
         .background(.ypWhite)
         .fullScreenCover(item: $editing) { direction in
             NavigationStack {
-                CityPickerView { value in
+                CityPickerView { point in
+                    viewModel.select(point, for: direction)
                     editing = nil
-                    switch direction {
-                    case .from:
-                        from = value
-                    case .to:
-                        to = value
-                    }
                 }
             }
         }
         .fullScreenCover(item: $selectedStory) { story in
             StoriesView(
-                stories: $stories,
-                startIndex: stories.firstIndex { $0.id == story.id } ?? 0
+                stories: viewModel.stories,
+                startIndex: viewModel.startIndex(of: story),
+                onView: viewModel.markViewed
             )
         }
-        .errorOverlay(error)
     }
 }
 

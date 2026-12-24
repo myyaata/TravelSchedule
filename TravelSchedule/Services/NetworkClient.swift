@@ -17,6 +17,7 @@ actor NetworkClient {
 
     private var allStations: AllStations?
     private var allStationsTask: Task<AllStations, Error>?
+    private var cachedCities: [City]?
 
     private init() {
         client = Client(
@@ -77,5 +78,12 @@ actor NetworkClient {
         let result = try await task.value
         allStations = result
         return result
+    }
+
+    func cities() async throws -> [City] {
+        if let cachedCities { return cachedCities }
+        let cities = City.russianCities(from: try await stations())
+        cachedCities = cities
+        return cities
     }
 }
