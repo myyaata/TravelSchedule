@@ -5,7 +5,7 @@
 //  Created by арина сильченко on 17.12.26.
 //
 
-struct Story: Identifiable {
+struct Story: Identifiable, Sendable {
     let id: Int
     let preview: String
     let image: String

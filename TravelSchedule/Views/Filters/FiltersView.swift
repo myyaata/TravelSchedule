@@ -10,7 +10,13 @@ import SwiftUI
 struct FiltersView: View {
     @Environment(\.dismiss) private var dismiss
     @Binding var filters: Filters
-    @State private var draft = Filters()
+    @StateObject private var viewModel: FiltersViewModel
+
+    init(filters: Binding<Filters>) {
+        _filters = filters
+        _viewModel = StateObject(wrappedValue: FiltersViewModel(filters: filters.wrappedValue))
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Время отправления")
@@ -19,17 +25,13 @@ struct FiltersView: View {
                 .padding(.vertical, 16)
             ForEach(TimeSlot.allCases, id: \.self) { slot in
                 Button {
-                    if draft.timeSlots.contains(slot) {
-                        draft.timeSlots.remove(slot)
-                    } else {
-                        draft.timeSlots.insert(slot)
-                    }
+                    viewModel.toggle(slot)
                 } label: {
                     HStack {
                         Text(slot.title)
                             .foregroundStyle(.ypBlack)
                         Spacer()
-                        Image(systemName: draft.timeSlots.contains(slot) ? "checkmark.square.fill" : "square")
+                        Image(systemName: viewModel.isSelected(slot) ? "checkmark.square.fill" : "square")
                             .foregroundStyle(.ypBlack)
                     }
                     .frame(height: 60)
@@ -42,26 +44,26 @@ struct FiltersView: View {
                 .padding(.vertical, 16)
             
             Button {
-                draft.showTransfers = true
+                viewModel.setShowTransfers(true)
             } label: {
                 HStack {
                     Text("Да")
                         .foregroundStyle(.ypBlack)
                     Spacer()
-                    Image(systemName: draft.showTransfers == true ? "record.circle" : "circle")
+                    Image(systemName: viewModel.draft.showTransfers == true ? "record.circle" : "circle")
                         .foregroundStyle(.ypBlack)
                 }
                 .frame(height: 60)
                 .contentShape(Rectangle())
             }
             Button {
-                draft.showTransfers = false
+                viewModel.setShowTransfers(false)
             } label: {
                 HStack {
                     Text("Нет")
                         .foregroundStyle(.ypBlack)
                     Spacer()
-                    Image(systemName: draft.showTransfers == false ? "record.circle" : "circle")
+                    Image(systemName: viewModel.draft.showTransfers == false ? "record.circle" : "circle")
                         .foregroundStyle(.ypBlack)
                 }
                 .frame(height: 60)
@@ -69,7 +71,6 @@ struct FiltersView: View {
             }
             Spacer()
         }
-        .onAppear { draft = filters }
         .padding(.horizontal, 16)
         .background(.ypWhite)
         .navigationBarBackButtonHidden(true)
@@ -85,9 +86,9 @@ struct FiltersView: View {
             }
         }
         .safeAreaInset(edge: .bottom) {
-            if !draft.timeSlots.isEmpty || draft.showTransfers != nil {
+            if viewModel.canApply {
                 Button {
-                    filters = draft
+                    filters = viewModel.draft
                     dismiss()
                 } label: {
                     Text("Применить")
