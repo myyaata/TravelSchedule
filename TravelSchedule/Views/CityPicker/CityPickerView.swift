@@ -8,38 +8,28 @@
 import SwiftUI
 
 struct CityPickerView: View {
-    private let cities: [String] = ["Москва", "Санкт Петербург", "Сочи", "Горный воздух", "Краснодар", "Казань", "Омск"]
-    
-    @State private var query = ""
-    @State private var error: AppError? = nil
+    let onSelect: (RoutePoint) -> Void
 
-    let onSelect: (String) -> Void
-    
+    @StateObject private var viewModel = CityPickerViewModel()
     @Environment(\.dismiss) private var dismiss
-    
-    private var filteredCities: [String] {
-        if query.isEmpty {
-            return cities
-        }
-        return cities.filter {
-            $0.localizedCaseInsensitiveContains(query)
-        }
-    }
-    
+
     var body: some View {
         Group {
-            if filteredCities.isEmpty {
+            if viewModel.cities.isEmpty && viewModel.error == nil {
+                ProgressView()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if viewModel.filteredCities.isEmpty {
                 Text("Город не найден")
                     .font(.system(size: 24, weight: .bold))
                     .foregroundStyle(.ypBlack)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                List(filteredCities, id: \.self) { city in
+                List(viewModel.filteredCities) { city in
                     ZStack {
                         NavigationLink(value: city) { EmptyView() }
                             .opacity(0)
                         HStack {
-                            Text(city)
+                            Text(city.title)
                                 .foregroundStyle(.ypBlack)
                             Spacer()
                             Image(systemName: "chevron.right")
@@ -58,7 +48,7 @@ struct CityPickerView: View {
         .background(.ypWhite)
         .navigationTitle("Выбор города")
         .navigationBarTitleDisplayMode(.inline)
-        .searchable(text: $query,
+        .searchable(text: $viewModel.query,
                     placement: .navigationBarDrawer(displayMode: .always),
                     prompt: "Введите запрос")
         .toolbar {
@@ -71,15 +61,16 @@ struct CityPickerView: View {
                 }
             }
         }
-        .navigationDestination(for: String.self) { city in
+        .navigationDestination(for: City.self) { city in
             StationPickerView(city: city, onSelect: onSelect)
         }
-        .errorOverlay(error)
+        .task { await viewModel.load() }
+        .errorOverlay(viewModel.error)
     }
 }
 
 #Preview {
-    NavigationStack{
-        CityPickerView(onSelect: { print($0) })
+    NavigationStack {
+        CityPickerView(onSelect: { print($0.title) })
     }
 }

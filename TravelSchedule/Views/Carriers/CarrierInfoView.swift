@@ -8,22 +8,29 @@
 import SwiftUI
 
 struct CarrierInfoView: View {
-    let carrier: Carrier
+    @StateObject private var viewModel: CarrierInfoViewModel
     @Environment(\.dismiss) private var dismiss
+
+    init(carrier: Carrier) {
+        _viewModel = StateObject(wrappedValue: CarrierInfoViewModel(carrier: carrier))
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Image(carrier.bigLogo)
-                .resizable()
-                .scaledToFit()
+            CarrierLogoView(url: viewModel.carrier.logoURL)
                 .frame(maxWidth: .infinity)
                 .frame(height: 104)
-            Text(carrier.fullName)
+                .clipShape(RoundedRectangle(cornerRadius: 24))
+            Text(viewModel.carrier.fullName)
                 .font(.system(size: 24, weight: .bold))
                 .foregroundStyle(.ypBlack)
             VStack(alignment: .leading, spacing: 0) {
-                contactRow(title: "E-mail", value: carrier.email)
-                contactRow(title: "Телефон", value: carrier.phone)
+                if viewModel.hasEmail {
+                    contactRow(title: "E-mail", value: viewModel.carrier.email)
+                }
+                if viewModel.hasPhone {
+                    contactRow(title: "Телефон", value: viewModel.carrier.phone)
+                }
             }
             Spacer()
         }
@@ -44,6 +51,7 @@ struct CarrierInfoView: View {
             }
         }
         .toolbar(.hidden, for: .tabBar)
+        .task { await viewModel.load() }
     }
 
     private func contactRow(title: String, value: String) -> some View {
@@ -62,6 +70,6 @@ struct CarrierInfoView: View {
 
 #Preview {
     NavigationStack {
-        CarrierInfoView(carrier: .rzd)
+        CarrierInfoView(carrier: .preview)
     }
 }

@@ -8,10 +8,11 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @AppStorage("isDarkTheme") private var isDarkTheme = false
+    @StateObject private var viewModel = SettingsViewModel()
+
     var body: some View {
         VStack(spacing: 0) {
-            Toggle("Темная тема", isOn: $isDarkTheme)
+            Toggle("Темная тема", isOn: $viewModel.isDarkTheme)
                 .tint(.ypBlue)
                 .foregroundStyle(.ypBlack)
                 .frame(height: 60)
@@ -32,8 +33,8 @@ struct SettingsView: View {
             Spacer()
             
             VStack(spacing: 16) {
-                Text("Приложение использует API «Яндекс.Расписания»")
-                Text("Версия 1.0 (beta)")
+                Text(viewModel.apiInfo)
+                Text(viewModel.version)
             }
             .font(.system(size: 12))
             .kerning(0.4)

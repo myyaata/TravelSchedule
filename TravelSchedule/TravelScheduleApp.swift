@@ -10,7 +10,7 @@ import SwiftUI
 @main
 struct TravelScheduleApp: App {
     @State private var isSplashShown = true
-    @AppStorage("isDarkTheme") private var isDarkTheme = false
+    @AppStorage(StorageKey.isDarkTheme) private var isDarkTheme = false
 
     var body: some Scene {
         WindowGroup {

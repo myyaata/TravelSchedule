@@ -6,53 +6,51 @@
 //
 
 import SwiftUI
-internal import Combine
 
 struct StoriesView: View {
-    @Binding var stories: [Story]
-    
-    @State private var currentIndex: Int
-    
+    @StateObject private var viewModel: StoriesViewModel
     @Environment(\.dismiss) private var dismiss
-    
-    @State private var progress: CGFloat = 0
-    @State private var timer = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
-    
-    init(stories: Binding<[Story]>, startIndex: Int) {
-        _stories = stories
-        _currentIndex = State(initialValue: startIndex)
+
+    init(stories: [Story], startIndex: Int, onView: @escaping @MainActor (Story.ID) -> Void) {
+        _viewModel = StateObject(wrappedValue: StoriesViewModel(
+            stories: stories, startIndex: startIndex, onView: onView
+        ))
     }
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
             Color.ypBlackUniversal.ignoresSafeArea()
 
-            TabView(selection: $currentIndex) {
-                ForEach(stories.indices, id: \.self) { index in
-                    StoryView(story: stories[index])
-                        .onTapGesture { showNext() }
+            TabView(selection: $viewModel.currentIndex) {
+                ForEach(viewModel.stories.indices, id: \.self) { index in
+                    StoryView(story: viewModel.stories[index])
+                        .onTapGesture { viewModel.showNext() }
                         .tag(index)
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
+            .animation(.default, value: viewModel.currentIndex)
 
-            StoriesProgressBar(count: stories.count, currentIndex: currentIndex, progress: progress)
-                .padding(.top, 28)
-                .padding(.horizontal, 12)
-            
+            StoriesProgressBar(
+                count: viewModel.stories.count,
+                currentIndex: viewModel.currentIndex,
+                progress: viewModel.progress
+            )
+            .padding(.top, 28)
+            .padding(.horizontal, 12)
+
             closeButton
                 .padding(.top, 50)
                 .padding(.trailing, 12)
         }
-        .onChange(of: currentIndex, initial: true) { _, index in
-            stories[index].isViewed = true
-            progress = 0
+        .onChange(of: viewModel.currentIndex, initial: true) {
+            viewModel.didShowStory()
         }
-        .onReceive(timer) { _ in
-            guard progress < 1 else { return }
-            //5 секунд на историю
-            progress += 0.05 / 5
-            if progress >= 1 { showNext() }
+        .onChange(of: viewModel.shouldClose) { _, shouldClose in
+            if shouldClose { dismiss() }
+        }
+        .onReceive(viewModel.timer) { _ in
+            viewModel.timerTick()
         }
     }
 
@@ -68,18 +66,8 @@ struct StoriesView: View {
                 .clipShape(Circle())
         }
     }
-
-    private func showNext() {
-        if currentIndex < stories.count - 1 {
-            withAnimation {
-                currentIndex += 1
-            }
-        } else {
-            dismiss()
-        }
-    }
 }
 
 #Preview {
-    StoriesView(stories: .constant(Story.mock), startIndex: 1)
+    StoriesView(stories: Story.mock, startIndex: 1, onView: { _ in })
 }
